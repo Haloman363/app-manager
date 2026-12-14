@@ -160,6 +160,13 @@ class Updates(unittest.TestCase):
             self.assertIn('"/odd %%h/$$HOME/app.py"', m.auto_update_units()[0])
         self.assertIn("Persistent=true", timer)
 
+    def test_timer_runs_the_appimage_only_when_it_is_ours(self):
+        env = {"APPIMAGE": "/apps/AM.AppImage", "APPDIR": str(m.SELF.parent)}
+        with mock.patch.dict(m.os.environ, env):
+            self.assertIn('ExecStart="/apps/AM.AppImage" --update-all', m.auto_update_units()[0])
+        with mock.patch.dict(m.os.environ, {**env, "APPDIR": "/tmp/.mount_editor"}):  # inherited from another AppImage
+            self.assertNotIn("AM.AppImage", m.auto_update_units()[0])
+
     def test_enabling_auto_update_writes_units_and_starts_timer(self):
         with tempfile.TemporaryDirectory() as t, mock.patch.object(m, "UNIT_DIR", Path(t)), mock.patch.object(m, "DEMO", False), \
                 mock.patch.object(m.subprocess, "run") as run:

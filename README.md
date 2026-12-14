@@ -36,6 +36,13 @@ their relatives.
 
 ## Quick start
 
+**AppImage:** download it from the [latest release](https://github.com/Haloman363/app-manager/releases/latest),
+`chmod +x` it and run it. To build it yourself, with [`appimagetool`](https://github.com/AppImage/appimagetool/releases) on your `PATH`, run
+`./build-appimage.sh`, then `dist/App_Manager-x86_64.AppImage`. It uses your system's Python and GTK
+(see the table below), so keep those installed.
+
+**From source:**
+
 ```bash
 git clone https://github.com/Haloman363/app-manager.git
 cd app-manager

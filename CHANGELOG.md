@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- AppImage build (`build-appimage.sh`), attached to releases. It uses the system's Python, GTK 4 and libadwaita.
+- The daily update timer runs the AppImage file when App Manager is started from one.
+
 ## 0.1.0
 
 First release.

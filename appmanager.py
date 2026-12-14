@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 if "--version" in sys.argv:
     print(f"App Manager {VERSION}")
     sys.exit(0)
@@ -306,8 +306,12 @@ def self_update_cmd():  # a git checkout can update itself; anything else is sen
 
 def auto_update_units():  # systemd user units for the daily update run
     q = lambda p: '"' + p.replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%").replace("$", "$$") + '"'
+    appimage, appdir = os.environ.get("APPIMAGE"), os.environ.get("APPDIR")
+    # inside our AppImage, SELF is a temporary mount; APPIMAGE alone may be inherited from a parent AppImage (an editor's terminal)
+    ours = appimage and appdir and SELF.is_relative_to(Path(appdir).resolve())
+    argv = [appimage] if ours else [sys.executable, str(SELF)]
     service = ("[Unit]\nDescription=App Manager: update apps\n\n[Service]\nType=oneshot\nNice=10\n"
-               f"ExecStart={q(sys.executable)} {q(str(SELF))} --update-all\n")
+               f"ExecStart={' '.join(map(q, argv))} --update-all\n")
     timer = ("[Unit]\nDescription=Daily App Manager updates\n\n[Timer]\nOnCalendar=daily\nRandomizedDelaySec=1h\n"
              "Persistent=true\n\n[Install]\nWantedBy=timers.target\n")
     return service, timer
