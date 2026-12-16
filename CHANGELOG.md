@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The AppImage carries its GitHub update source, so Gear Lever and `appimageupdatetool` can update it.
+
 ## 0.2.0
 
 - AppImage build (`build-appimage.sh`), attached to releases. It uses the system's Python, GTK 4 and libadwaita.
